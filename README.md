@@ -1,31 +1,14 @@
 # CloudVault
-### Cloud-Based Backup and Disaster Recovery Platform
 
-## Overview
-CloudVault is a cloud-based backup and disaster recovery platform designed to automate data backups, provide secure cloud storage, maintain file versions, and enable reliable data restoration.
+React / Express / tRPC / Drizzle starter, adapted from the Sandbox web-db-user template.
 
-## Objectives
-- Automate backup operations.
-- Securely store files in the cloud.
-- Maintain file version history.
-- Enable data recovery.
-- Monitor backup operations.
+- `pnpm dev`: development server; honors `PORT` (default 3000).
+- `pnpm build` / `pnpm start`: build and serve `dist/index.js` and `dist/public/`.
+- `pnpm db:migrate`: apply checked-in migrations. `pnpm db:push`: generate and apply new schema changes.
+- `pnpm check` / `pnpm test`: types and application tests.
 
-## Technology Stack
-- Amazon Web Services (AWS)
-- Amazon S3
-- AWS Lambda
-- AWS IAM
-- Amazon CloudWatch
-- Amazon EventBridge
-- Python
-- AWS CLI
+Start with the Webdev skill's default-template guide. Platform login, storage, payments and service contracts live in its shared references; read the relevant capability before extending its helper.
 
-## Project Status
-Under Development
+`server/_core/publicConfig.ts` exposes only named public runtime values. Private keys stay server-side. The platform serves managed `/manus-storage/` assets; the application does not register a second proxy.
 
-## Architecture
-To be documented.
-
-## Features
-Coming soon.
+Platform configuration is readable and editable through `webdev.config`. Default settings are initial values, not enforced constraints. The agent may modify the files, commands and configuration or follow the flexible guide for another stack.
