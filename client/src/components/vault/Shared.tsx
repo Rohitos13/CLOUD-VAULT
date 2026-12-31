@@ -69,10 +69,21 @@ export const fadeUp = {
   show: (i: number = 0) => ({ opacity: 1, y: 0, transition: { delay: 0.07 * i, duration: 0.55, ease: [0.22, 1, 0.36, 1] as const } }),
 };
 
-export function DemoBadge({ className }: { className?: string }) {
+export function DemoBadge({
+  className,
+  connected = false,
+}: {
+  className?: string;
+  connected?: boolean;
+}) {
   return (
     <span className={cn("inline-flex items-center gap-1.5 rounded-full border border-dashed border-[#927548]/50 bg-[#C5A46D]/10 px-2.5 py-1 text-[10px] font-semibold tracking-wider uppercase text-[#927548] dark:text-[#C5A46D]", className)}>
-      <span className="h-1.5 w-1.5 rounded-full bg-[#C5A46D]" /> Demo data · AWS not connected
+      <span className={cn(
+        "h-1.5 w-1.5 rounded-full",
+        connected ? "bg-emerald-500" : "bg-[#C5A46D]"
+      )} />
+      {connected ? "CloudWatch connected" : "CloudWatch unavailable"}
     </span>
   );
+
 }

@@ -7,9 +7,11 @@ import {
   Database,
   FileStack,
   Gauge,
+  Play,
   RefreshCw,
   ShieldCheck,
   XCircle,
+
 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -48,6 +50,18 @@ export default function Backups() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const backupsQuery = trpc.cloudStorage.listBackups.useQuery();
+
+const runBackupMutation = trpc.cloudStorage.runBackup.useMutation({
+  onSuccess: async (result) => {
+    toast.success(
+      result.result?.message ?? "Backup completed successfully"
+    );
+    await backupsQuery.refetch();
+  },
+  onError: (error) => {
+    toast.error(`Backup failed: ${error.message}`);
+  },
+});
 
   const ops = (backupsQuery.data ?? []).map((backup) => {
     const timestamp = formatDate(backup.latestModified);
@@ -111,19 +125,31 @@ export default function Backups() {
               </p>
             </div>
 
-            <button
-              onClick={refreshBackups}
-              disabled={backupsQuery.isFetching}
-              className="btn-gold flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
-            >
-              <RefreshCw
-                className={cn(
-                  "h-4 w-4",
-                  backupsQuery.isFetching && "animate-spin"
-                )}
-              />
-              {backupsQuery.isFetching ? "Refreshing..." : "Refresh S3"}
-            </button>
+           <div className="flex flex-wrap items-center gap-2">
+  <button
+    onClick={() => runBackupMutation.mutate()}
+    disabled={runBackupMutation.isPending}
+    className="btn-gold flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
+  >
+    <Play className="h-4 w-4" />
+    {runBackupMutation.isPending ? "Running Backup..." : "Run Backup Now"}
+  </button>
+
+  <button
+    onClick={refreshBackups}
+    disabled={backupsQuery.isFetching}
+    className="btn-gold flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
+  >
+    <RefreshCw
+      className={cn(
+        "h-4 w-4",
+        backupsQuery.isFetching && "animate-spin"
+      )}
+    />
+    {backupsQuery.isFetching ? "Refreshing..." : "Refresh S3"}
+  </button>
+</div>
+          
           </div>
 
           {backupsQuery.isLoading && (
